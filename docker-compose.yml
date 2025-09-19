@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - postgres
+    volumes:
+      - ./public:/app/public
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: cinematch
+      POSTGRES_USER: cinematch_user
+      POSTGRES_PASSWORD: cinematch_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres_data:
